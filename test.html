@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Google Sheets Test</title>
+</head>
+<body>
+  <h1>Google Sheets Connection Test</h1>
+  
+  <form id="testForm">
+    <input type="text" name="name" placeholder="Your name" />
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    console.log("📂 test.html loaded");
+
+    const form = document.getElementById("testForm");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      console.log("✅ Form submitted");
+
+      const formData = new FormData(form);
+      const payload = { name: formData.get("name") };
+
+      console.log("Payload:", payload);
+
+      const url = "https://script.google.com/macros/s/AKfycbwV4fewUzL_2kOx6MEACFuFXKADEQcrpzUbJ3nKOnLrV1fQGq6qe7vOlHjsZPYAN429Vg/exec";
+
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          body: JSON.stringify(payload),
+          headers: { "Content-Type": "application/json" }
+        });
+        const text = await res.text();
+        console.log("Response from Google Sheets:", text);
+      } catch (err) {
+        console.error("❌ Error:", err);
+      }
+    });
+  </script>
+</body>
+</html>
